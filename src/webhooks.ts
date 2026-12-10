@@ -36,6 +36,27 @@ export type AppointmentPractitionerJoinedData =
 export type AppointmentCallEndedEvent = WebhookPayloads['appointment.call_ended'];
 export type AppointmentCallEndedData = components['schemas']['AppointmentCallEndedData'];
 
+/** The member entered the waiting room. Sent again if they leave and come back. */
+export type AppointmentPatientCheckedInEvent = WebhookPayloads['appointment.patient_checked_in'];
+export type AppointmentPatientCheckedInData =
+  components['schemas']['AppointmentPatientCheckedInData'];
+
+/** The member left the waiting room or the call before the appointment finished. */
+export type AppointmentPatientLeftEvent = WebhookPayloads['appointment.patient_left'];
+export type AppointmentPatientLeftData = components['schemas']['AppointmentPatientLeftData'];
+
+/** The appointment was marked a no-show. Final: no result follows. */
+export type AppointmentNoShowEvent = WebhookPayloads['appointment.no_show'];
+export type AppointmentNoShowData = components['schemas']['AppointmentNoShowData'];
+/** Why the appointment was a no-show: `timeout` or `clinic`. */
+export type AppointmentNoShowReason = components['schemas']['AppointmentNoShowReason'];
+
+/** The appointment was cancelled. Final: no result follows. */
+export type AppointmentCancelledEvent = WebhookPayloads['appointment.cancelled'];
+export type AppointmentCancelledData = components['schemas']['AppointmentCancelledData'];
+/** Who cancelled the appointment: `partner` (your cancel request), `clinic`, or `system`. */
+export type AppointmentCancelledBy = components['schemas']['AppointmentCancelledBy'];
+
 /** A consultation document is ready to retrieve. */
 export type ArtifactReadyEvent = WebhookPayloads['artifact.ready'];
 export type ArtifactReadyData = components['schemas']['ArtifactReadyData'];

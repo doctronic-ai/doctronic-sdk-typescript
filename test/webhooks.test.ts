@@ -123,6 +123,30 @@ describe('verifyWebhook', () => {
         data: appointment,
       },
       {
+        eventId: 'e5',
+        event: 'appointment.patient_checked_in',
+        occurredAt: '2026-08-25T18:29:00Z',
+        data: appointment,
+      },
+      {
+        eventId: 'e6',
+        event: 'appointment.patient_left',
+        occurredAt: '2026-08-25T18:40:00Z',
+        data: appointment,
+      },
+      {
+        eventId: 'e7',
+        event: 'appointment.no_show',
+        occurredAt: '2026-08-25T22:30:00Z',
+        data: { ...appointment, reason: 'timeout' },
+      },
+      {
+        eventId: 'e8',
+        event: 'appointment.cancelled',
+        occurredAt: '2026-08-25T17:00:00Z',
+        data: { ...appointment, cancelledBy: 'partner' },
+      },
+      {
         eventId: 'e4',
         event: 'artifact.ready',
         occurredAt: '2026-08-25T19:06:00Z',
@@ -146,7 +170,15 @@ describe('verifyWebhook', () => {
           break;
         case 'appointment.practitioner_joined':
         case 'appointment.call_ended':
+        case 'appointment.patient_checked_in':
+        case 'appointment.patient_left':
           expect(event.data.appointmentId).toBe(appointment.appointmentId);
+          break;
+        case 'appointment.no_show':
+          expect(event.data.reason).toBe('timeout');
+          break;
+        case 'appointment.cancelled':
+          expect(event.data.cancelledBy).toBe('partner');
           break;
         case 'artifact.ready':
           expect(event.data.artifactType).toBe('long_summary');

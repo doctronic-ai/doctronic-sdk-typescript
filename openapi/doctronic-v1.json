@@ -5319,6 +5319,194 @@
         "security": []
       }
     },
+    "appointment.cancelled": {
+      "post": {
+        "summary": "appointment.cancelled",
+        "description": "The appointment was cancelled. It is final: no result will become available.\n\nSent as a signed `POST` to your webhook URL when your organization is subscribed to this event. Every attempt carries the same `eventId`, and events can arrive out of order.",
+        "operationId": "webhook_appointment_cancelled",
+        "parameters": [
+          {
+            "name": "X-Doctronic-Signature",
+            "in": "header",
+            "required": true,
+            "description": "Lowercase hexadecimal HMAC-SHA256 of the exact request body bytes, keyed with your webhook secret. Verify it against the raw body before parsing it, with a constant-time comparison.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppointmentCancelledPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "429": {
+            "description": "Retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended."
+          },
+          "2XX": {
+            "description": "Acknowledges the delivery."
+          },
+          "4XX": {
+            "description": "A permanent failure: the delivery isn't retried, except after a `429`."
+          },
+          "default": {
+            "description": "Any other status, a network failure or a timeout is retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended."
+          }
+        },
+        "tags": [
+          "webhooks"
+        ],
+        "security": []
+      }
+    },
+    "appointment.no_show": {
+      "post": {
+        "summary": "appointment.no_show",
+        "description": "The appointment was marked a no-show. It is final: no result will become available.\n\nSent as a signed `POST` to your webhook URL when your organization is subscribed to this event. Every attempt carries the same `eventId`, and events can arrive out of order.",
+        "operationId": "webhook_appointment_no_show",
+        "parameters": [
+          {
+            "name": "X-Doctronic-Signature",
+            "in": "header",
+            "required": true,
+            "description": "Lowercase hexadecimal HMAC-SHA256 of the exact request body bytes, keyed with your webhook secret. Verify it against the raw body before parsing it, with a constant-time comparison.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppointmentNoShowPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "429": {
+            "description": "Retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended."
+          },
+          "2XX": {
+            "description": "Acknowledges the delivery."
+          },
+          "4XX": {
+            "description": "A permanent failure: the delivery isn't retried, except after a `429`."
+          },
+          "default": {
+            "description": "Any other status, a network failure or a timeout is retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended."
+          }
+        },
+        "tags": [
+          "webhooks"
+        ],
+        "security": []
+      }
+    },
+    "appointment.patient_checked_in": {
+      "post": {
+        "summary": "appointment.patient_checked_in",
+        "description": "The member entered the appointment's waiting room (at `occurredAt`). Sent again if they leave and come back.\n\nSent as a signed `POST` to your webhook URL when your organization is subscribed to this event. Every attempt carries the same `eventId`, and events can arrive out of order.",
+        "operationId": "webhook_appointment_patient_checked_in",
+        "parameters": [
+          {
+            "name": "X-Doctronic-Signature",
+            "in": "header",
+            "required": true,
+            "description": "Lowercase hexadecimal HMAC-SHA256 of the exact request body bytes, keyed with your webhook secret. Verify it against the raw body before parsing it, with a constant-time comparison.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppointmentPatientCheckedInPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "429": {
+            "description": "Retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended."
+          },
+          "2XX": {
+            "description": "Acknowledges the delivery."
+          },
+          "4XX": {
+            "description": "A permanent failure: the delivery isn't retried, except after a `429`."
+          },
+          "default": {
+            "description": "Any other status, a network failure or a timeout is retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended."
+          }
+        },
+        "tags": [
+          "webhooks"
+        ],
+        "security": []
+      }
+    },
+    "appointment.patient_left": {
+      "post": {
+        "summary": "appointment.patient_left",
+        "description": "The member left the waiting room or the call before the appointment finished.\n\nSent as a signed `POST` to your webhook URL when your organization is subscribed to this event. Every attempt carries the same `eventId`, and events can arrive out of order.",
+        "operationId": "webhook_appointment_patient_left",
+        "parameters": [
+          {
+            "name": "X-Doctronic-Signature",
+            "in": "header",
+            "required": true,
+            "description": "Lowercase hexadecimal HMAC-SHA256 of the exact request body bytes, keyed with your webhook secret. Verify it against the raw body before parsing it, with a constant-time comparison.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppointmentPatientLeftPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "429": {
+            "description": "Retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended."
+          },
+          "2XX": {
+            "description": "Acknowledges the delivery."
+          },
+          "4XX": {
+            "description": "A permanent failure: the delivery isn't retried, except after a `429`."
+          },
+          "default": {
+            "description": "Any other status, a network failure or a timeout is retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended."
+          }
+        },
+        "tags": [
+          "webhooks"
+        ],
+        "security": []
+      }
+    },
     "appointment.practitioner_joined": {
       "post": {
         "summary": "appointment.practitioner_joined",
@@ -6118,38 +6306,6 @@
         "type": "object",
         "title": "CreateChatRequest"
       },
-      "CreateEmbedSessionRequest": {
-        "properties": {
-          "key": {
-            "type": "string",
-            "minLength": 1
-          },
-          "termsAccepted": {
-            "type": "boolean"
-          },
-          "intake": {
-            "$ref": "#/components/schemas/EmbedIntakeRequest"
-          },
-          "attribution": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/EmbedAttributionRequest"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Where the visit came from, as the host page passed it to the iframe: its UTM values and platform. Recorded with every chat of the session; values that don't fit are dropped, never refused."
-          }
-        },
-        "type": "object",
-        "required": [
-          "key",
-          "termsAccepted",
-          "intake"
-        ],
-        "title": "CreateEmbedSessionRequest"
-      },
       "CreateUserRequest": {
         "properties": {
           "firstName": {
@@ -6225,509 +6381,6 @@
         "title": "CreateUserRequest",
         "description": "Request body for a user in your organization. All fields are optional at creation time. `firstName`, `lastName`, `dateOfBirth`, and `phoneNumber` are required later for appointment booking. When provided, `dateOfBirth` must represent an age from 18 through 120."
       },
-      "EmbedAttributionRequest": {
-        "properties": {
-          "utmSource": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The host page's UTM value of the same name, copied onto the iframe URL. Up to 200 characters; a longer or non-printable value, or one containing `@`, is dropped."
-          },
-          "utmMedium": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The host page's UTM value of the same name, copied onto the iframe URL. Up to 200 characters; a longer or non-printable value, or one containing `@`, is dropped."
-          },
-          "utmCampaign": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The host page's UTM value of the same name, copied onto the iframe URL. Up to 200 characters; a longer or non-printable value, or one containing `@`, is dropped."
-          },
-          "utmTerm": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The host page's UTM value of the same name, copied onto the iframe URL. Up to 200 characters; a longer or non-printable value, or one containing `@`, is dropped."
-          },
-          "utmContent": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The host page's UTM value of the same name, copied onto the iframe URL. Up to 200 characters; a longer or non-printable value, or one containing `@`, is dropped."
-          },
-          "platform": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/EmbedPlatform"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Where the host page runs: `web`, or the organization's `ios` or `android` app. Any other value is dropped."
-          }
-        },
-        "type": "object",
-        "title": "EmbedAttributionRequest"
-      },
-      "EmbedConfigResponse": {
-        "properties": {
-          "deploymentId": {
-            "type": "string"
-          },
-          "partnerId": {
-            "type": "string"
-          },
-          "configVersion": {
-            "type": "string"
-          },
-          "allowedOrigins": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "theme": {
-            "$ref": "#/components/schemas/EmbedTheme"
-          },
-          "content": {
-            "$ref": "#/components/schemas/EmbedCopy"
-          },
-          "intake": {
-            "$ref": "#/components/schemas/EmbedIntake"
-          },
-          "offramps": {
-            "items": {
-              "$ref": "#/components/schemas/EmbedOfframpConfig"
-            },
-            "type": "array"
-          },
-          "rating": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/EmbedRatingConfig"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "hiddenArtifacts": {
-            "items": {
-              "$ref": "#/components/schemas/ArtifactType"
-            },
-            "type": "array"
-          },
-          "hideSoapNote": {
-            "type": "boolean"
-          },
-          "paused": {
-            "type": "boolean"
-          }
-        },
-        "type": "object",
-        "required": [
-          "deploymentId",
-          "partnerId",
-          "configVersion",
-          "allowedOrigins",
-          "theme",
-          "content",
-          "intake",
-          "offramps",
-          "rating",
-          "hiddenArtifacts",
-          "hideSoapNote",
-          "paused"
-        ],
-        "title": "EmbedConfigResponse"
-      },
-      "EmbedCopy": {
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "body": {
-            "type": "string"
-          },
-          "inputPlaceholder": {
-            "type": "string",
-            "default": "Ask anything about your health"
-          },
-          "fallbackContact": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "subtitle": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "introMessage": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "starterPrompts": {
-            "items": {
-              "$ref": "#/components/schemas/EmbedStarterPrompt"
-            },
-            "type": "array",
-            "maxItems": 6,
-            "default": []
-          }
-        },
-        "type": "object",
-        "required": [
-          "title",
-          "body"
-        ],
-        "title": "EmbedCopy"
-      },
-      "EmbedIntake": {
-        "properties": {
-          "minAge": {
-            "type": "integer",
-            "default": 18
-          },
-          "state": {
-            "anyOf": [
-              {
-                "oneOf": [
-                  {
-                    "$ref": "#/components/schemas/StateSelection"
-                  },
-                  {
-                    "$ref": "#/components/schemas/StateDisclaimer"
-                  }
-                ],
-                "discriminator": {
-                  "propertyName": "mode",
-                  "mapping": {
-                    "disclaimer": "#/components/schemas/StateDisclaimer",
-                    "selection": "#/components/schemas/StateSelection"
-                  }
-                }
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "roles": {
-            "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "ineligibleMessage": {
-            "type": "string",
-            "default": "Sorry, this service isn't available to you yet."
-          }
-        },
-        "type": "object",
-        "title": "EmbedIntake"
-      },
-      "EmbedIntakeRequest": {
-        "properties": {
-          "age": {
-            "type": "integer",
-            "maximum": 120,
-            "minimum": 0
-          },
-          "sex": {
-            "$ref": "#/components/schemas/Sex"
-          },
-          "state": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 2,
-                "minLength": 2
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "role": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 50
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "type": "object",
-        "required": [
-          "age",
-          "sex"
-        ],
-        "title": "EmbedIntakeRequest"
-      },
-      "EmbedOfframpConfig": {
-        "properties": {
-          "kind": {
-            "type": "string"
-          },
-          "label": {
-            "type": "string"
-          },
-          "showWhen": {
-            "$ref": "#/components/schemas/EmbedOfframpTrigger"
-          }
-        },
-        "type": "object",
-        "required": [
-          "kind",
-          "label",
-          "showWhen"
-        ],
-        "title": "EmbedOfframpConfig"
-      },
-      "EmbedOfframpTrigger": {
-        "properties": {
-          "ctaWidgets": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "default": []
-          },
-          "onConversationEnd": {
-            "type": "boolean",
-            "default": false
-          },
-          "afterAssistantReplies": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": 1
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "type": "object",
-        "title": "EmbedOfframpTrigger",
-        "description": "When a client shows an off-ramp. Any condition that matches shows it; once shown it stays.\n\nEvaluated by the embed iframe from stream events; the server only serves the rule."
-      },
-      "EmbedPlatform": {
-        "type": "string",
-        "enum": [
-          "web",
-          "ios",
-          "android"
-        ],
-        "title": "EmbedPlatform",
-        "description": "Where the host page runs, as only the host page can tell: a native app's web view looks like a mobile\nbrowser."
-      },
-      "EmbedRateLimitedData": {
-        "properties": {
-          "retryAfter": {
-            "type": "integer",
-            "examples": [
-              60
-            ]
-          }
-        },
-        "type": "object",
-        "required": [
-          "retryAfter"
-        ],
-        "title": "EmbedRateLimitedData"
-      },
-      "EmbedRatingConfig": {
-        "properties": {
-          "scale": {
-            "type": "string"
-          },
-          "min": {
-            "type": "integer"
-          },
-          "max": {
-            "type": "integer"
-          },
-          "question": {
-            "type": "string"
-          },
-          "minLabel": {
-            "type": "string"
-          },
-          "maxLabel": {
-            "type": "string"
-          },
-          "messagePrompt": {
-            "type": "string"
-          }
-        },
-        "type": "object",
-        "required": [
-          "scale",
-          "min",
-          "max",
-          "question",
-          "minLabel",
-          "maxLabel",
-          "messagePrompt"
-        ],
-        "title": "EmbedRatingConfig"
-      },
-      "EmbedSessionResponse": {
-        "properties": {
-          "token": {
-            "type": "string",
-            "description": "The embed session token. Opaque: send it as a Bearer token, don't parse it."
-          },
-          "expiresAt": {
-            "type": "integer",
-            "description": "When the token expires, in Unix seconds on the server's clock."
-          },
-          "refreshAfter": {
-            "type": "integer",
-            "description": "When to refresh the token, in Unix seconds on the server's clock."
-          },
-          "expiresInSeconds": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Seconds from this response until the token expires. Unlike `expiresAt`, it doesn't depend on the client's clock. A replayed response (same `Idempotency-Key`) repeats the original value."
-          },
-          "refreshInSeconds": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Seconds from this response until the client should refresh the token. Unlike `refreshAfter`, it doesn't depend on the client's clock. A replayed response (same `Idempotency-Key`) repeats the original value."
-          },
-          "configVersion": {
-            "type": "string"
-          }
-        },
-        "type": "object",
-        "required": [
-          "token",
-          "expiresAt",
-          "refreshAfter",
-          "expiresInSeconds",
-          "refreshInSeconds",
-          "configVersion"
-        ],
-        "title": "EmbedSessionResponse"
-      },
-      "EmbedStarterPrompt": {
-        "properties": {
-          "label": {
-            "type": "string",
-            "maxLength": 60,
-            "minLength": 1
-          },
-          "message": {
-            "type": "string",
-            "maxLength": 500,
-            "minLength": 1
-          }
-        },
-        "type": "object",
-        "required": [
-          "label",
-          "message"
-        ],
-        "title": "EmbedStarterPrompt",
-        "description": "A suggested first question on the landing. Picking it sends `message` as the visitor's first message."
-      },
-      "EmbedTheme": {
-        "properties": {
-          "primaryColor": {
-            "type": "string",
-            "pattern": "^#[0-9a-fA-F]{6}$"
-          },
-          "secondaryColor": {
-            "type": "string",
-            "pattern": "^#[0-9a-fA-F]{6}$"
-          },
-          "headlineFont": {
-            "type": "string"
-          },
-          "bodyFont": {
-            "type": "string"
-          },
-          "fontStylesheetUrl": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 2083,
-                "minLength": 1,
-                "format": "uri"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "type": "object",
-        "required": [
-          "primaryColor",
-          "secondaryColor",
-          "headlineFont",
-          "bodyFont"
-        ],
-        "title": "EmbedTheme"
-      },
       "ErrorResponse": {
         "properties": {
           "code": {
@@ -6767,30 +6420,6 @@
         },
         "type": "object",
         "title": "ErrorResponseWithAppointmentWaitingRoomUnavailableData"
-      },
-      "ErrorResponseWithEmbedRateLimitedData": {
-        "properties": {
-          "code": {
-            "type": "string",
-            "default": "error"
-          },
-          "message": {
-            "type": "string",
-            "default": ""
-          },
-          "data": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/EmbedRateLimitedData"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "type": "object",
-        "title": "ErrorResponseWithEmbedRateLimitedData"
       },
       "ErrorResponseWithInsufficientScopeData": {
         "properties": {
@@ -6907,26 +6536,6 @@
           "messageId"
         ],
         "title": "MessageResponse"
-      },
-      "OfframpLinkResponse": {
-        "properties": {
-          "kind": {
-            "type": "string"
-          },
-          "label": {
-            "type": "string"
-          },
-          "url": {
-            "type": "string"
-          }
-        },
-        "type": "object",
-        "required": [
-          "kind",
-          "label",
-          "url"
-        ],
-        "title": "OfframpLinkResponse"
       },
       "Page_AppointmentResponse_": {
         "properties": {
@@ -7299,22 +6908,6 @@
         "title": "PharmacySetRequest",
         "description": "Request body for setting the pharmacy on file for the authenticated user (upsert)."
       },
-      "RatingResponse": {
-        "properties": {
-          "score": {
-            "type": "integer"
-          },
-          "scale": {
-            "type": "string"
-          }
-        },
-        "type": "object",
-        "required": [
-          "score",
-          "scale"
-        ],
-        "title": "RatingResponse"
-      },
       "RescheduleAppointmentRequest": {
         "properties": {
           "startsAt": {
@@ -7521,71 +7114,6 @@
         ],
         "title": "State"
       },
-      "StateDisclaimer": {
-        "properties": {
-          "states": {
-            "items": {
-              "$ref": "#/components/schemas/State"
-            },
-            "type": "array",
-            "minItems": 1
-          },
-          "mode": {
-            "type": "string",
-            "const": "disclaimer",
-            "default": "disclaimer"
-          },
-          "text": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "type": "object",
-        "required": [
-          "states",
-          "text"
-        ],
-        "title": "StateDisclaimer",
-        "description": "The terms step shows `text`, which names the states served. No state is collected or enforced."
-      },
-      "StateSelection": {
-        "properties": {
-          "states": {
-            "items": {
-              "$ref": "#/components/schemas/State"
-            },
-            "type": "array",
-            "minItems": 1
-          },
-          "mode": {
-            "type": "string",
-            "const": "selection",
-            "default": "selection"
-          },
-          "ineligibleMessage": {
-            "type": "string",
-            "minLength": 1
-          },
-          "question": {
-            "anyOf": [
-              {
-                "type": "string",
-                "minLength": 1
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "type": "object",
-        "required": [
-          "states",
-          "ineligibleMessage"
-        ],
-        "title": "StateSelection",
-        "description": "The visitor picks a state from `states`; the server rejects any other."
-      },
       "StreamChatRequest": {
         "properties": {
           "userEvent": {
@@ -7601,18 +7129,6 @@
           "userEvent"
         ],
         "title": "StreamChatRequest"
-      },
-      "SubmitRatingRequest": {
-        "properties": {
-          "score": {
-            "type": "integer"
-          }
-        },
-        "type": "object",
-        "required": [
-          "score"
-        ],
-        "title": "SubmitRatingRequest"
       },
       "SuccessResponseForAddressResponse": {
         "properties": {
@@ -7775,75 +7291,6 @@
         ],
         "title": "SuccessResponseForChatResponse"
       },
-      "SuccessResponseForEmbedConfigResponse": {
-        "properties": {
-          "code": {
-            "type": "string",
-            "description": "Success code",
-            "default": "success"
-          },
-          "message": {
-            "type": "string",
-            "description": "Success message",
-            "default": "Request successful"
-          },
-          "data": {
-            "$ref": "#/components/schemas/EmbedConfigResponse",
-            "description": "Response data"
-          }
-        },
-        "type": "object",
-        "required": [
-          "data"
-        ],
-        "title": "SuccessResponseForEmbedConfigResponse"
-      },
-      "SuccessResponseForEmbedSessionResponse": {
-        "properties": {
-          "code": {
-            "type": "string",
-            "description": "Success code",
-            "default": "success"
-          },
-          "message": {
-            "type": "string",
-            "description": "Success message",
-            "default": "Request successful"
-          },
-          "data": {
-            "$ref": "#/components/schemas/EmbedSessionResponse",
-            "description": "Response data"
-          }
-        },
-        "type": "object",
-        "required": [
-          "data"
-        ],
-        "title": "SuccessResponseForEmbedSessionResponse"
-      },
-      "SuccessResponseForOfframpLinkResponse": {
-        "properties": {
-          "code": {
-            "type": "string",
-            "description": "Success code",
-            "default": "success"
-          },
-          "message": {
-            "type": "string",
-            "description": "Success message",
-            "default": "Request successful"
-          },
-          "data": {
-            "$ref": "#/components/schemas/OfframpLinkResponse",
-            "description": "Response data"
-          }
-        },
-        "type": "object",
-        "required": [
-          "data"
-        ],
-        "title": "SuccessResponseForOfframpLinkResponse"
-      },
       "SuccessResponseForPage_AppointmentResponse_": {
         "properties": {
           "code": {
@@ -7936,29 +7383,6 @@
         ],
         "title": "SuccessResponseForPharmacySearchResponse"
       },
-      "SuccessResponseForRatingResponse": {
-        "properties": {
-          "code": {
-            "type": "string",
-            "description": "Success code",
-            "default": "success"
-          },
-          "message": {
-            "type": "string",
-            "description": "Success message",
-            "default": "Request successful"
-          },
-          "data": {
-            "$ref": "#/components/schemas/RatingResponse",
-            "description": "Response data"
-          }
-        },
-        "type": "object",
-        "required": [
-          "data"
-        ],
-        "title": "SuccessResponseForRatingResponse"
-      },
       "SuccessResponseForScheduledAppointmentResponse": {
         "properties": {
           "code": {
@@ -8048,26 +7472,6 @@
         },
         "type": "object",
         "title": "SuccessfulEmptyResponse"
-      },
-      "UpdateRatingMessageRequest": {
-        "properties": {
-          "message": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 2000
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "type": "object",
-        "required": [
-          "message"
-        ],
-        "title": "UpdateRatingMessageRequest"
       },
       "UpdateUserRequest": {
         "properties": {
@@ -8844,6 +8248,219 @@
         "title": "AppointmentCallEndedPayload",
         "type": "object"
       },
+      "AppointmentCancelledBy": {
+        "description": "Who ended an appointment before it happened; part of the wire contract.",
+        "enum": [
+          "partner",
+          "clinic",
+          "system"
+        ],
+        "title": "AppointmentCancelledBy",
+        "type": "string"
+      },
+      "AppointmentCancelledData": {
+        "properties": {
+          "appointmentId": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "cancelledBy": {
+            "$ref": "#/components/schemas/AppointmentCancelledBy",
+            "description": "`partner`: your cancel request. `clinic`: clinic staff. `system`: Doctronic closed an appointment that was never started."
+          }
+        },
+        "required": [
+          "appointmentId",
+          "userId",
+          "cancelledBy"
+        ],
+        "title": "AppointmentCancelledData",
+        "type": "object"
+      },
+      "AppointmentCancelledPayload": {
+        "description": "The appointment was cancelled. It is final: no result will become available.",
+        "properties": {
+          "eventId": {
+            "description": "Unique ID of the event, the same on every delivery attempt. Deduplicate on it.",
+            "type": "string"
+          },
+          "occurredAt": {
+            "description": "When the event happened (UTC), not when this attempt was sent.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "event": {
+            "const": "appointment.cancelled",
+            "default": "appointment.cancelled",
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AppointmentCancelledData"
+          }
+        },
+        "required": [
+          "eventId",
+          "occurredAt",
+          "event",
+          "data"
+        ],
+        "title": "AppointmentCancelledPayload",
+        "type": "object"
+      },
+      "AppointmentNoShowData": {
+        "properties": {
+          "appointmentId": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/AppointmentNoShowReason",
+            "description": "`timeout`: the member never reached a practitioner in time. `clinic`: clinic staff marked the no-show."
+          }
+        },
+        "required": [
+          "appointmentId",
+          "userId",
+          "reason"
+        ],
+        "title": "AppointmentNoShowData",
+        "type": "object"
+      },
+      "AppointmentNoShowPayload": {
+        "description": "The appointment was marked a no-show. It is final: no result will become available.",
+        "properties": {
+          "eventId": {
+            "description": "Unique ID of the event, the same on every delivery attempt. Deduplicate on it.",
+            "type": "string"
+          },
+          "occurredAt": {
+            "description": "When the event happened (UTC), not when this attempt was sent.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "event": {
+            "const": "appointment.no_show",
+            "default": "appointment.no_show",
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AppointmentNoShowData"
+          }
+        },
+        "required": [
+          "eventId",
+          "occurredAt",
+          "event",
+          "data"
+        ],
+        "title": "AppointmentNoShowPayload",
+        "type": "object"
+      },
+      "AppointmentNoShowReason": {
+        "description": "Why an appointment was marked a no-show; part of the wire contract.",
+        "enum": [
+          "timeout",
+          "clinic"
+        ],
+        "title": "AppointmentNoShowReason",
+        "type": "string"
+      },
+      "AppointmentPatientCheckedInData": {
+        "properties": {
+          "appointmentId": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "appointmentId",
+          "userId"
+        ],
+        "title": "AppointmentPatientCheckedInData",
+        "type": "object"
+      },
+      "AppointmentPatientCheckedInPayload": {
+        "description": "The member entered the appointment's waiting room (at `occurredAt`). Sent again if they leave and come back.",
+        "properties": {
+          "eventId": {
+            "description": "Unique ID of the event, the same on every delivery attempt. Deduplicate on it.",
+            "type": "string"
+          },
+          "occurredAt": {
+            "description": "When the event happened (UTC), not when this attempt was sent.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "event": {
+            "const": "appointment.patient_checked_in",
+            "default": "appointment.patient_checked_in",
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AppointmentPatientCheckedInData"
+          }
+        },
+        "required": [
+          "eventId",
+          "occurredAt",
+          "event",
+          "data"
+        ],
+        "title": "AppointmentPatientCheckedInPayload",
+        "type": "object"
+      },
+      "AppointmentPatientLeftData": {
+        "properties": {
+          "appointmentId": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "appointmentId",
+          "userId"
+        ],
+        "title": "AppointmentPatientLeftData",
+        "type": "object"
+      },
+      "AppointmentPatientLeftPayload": {
+        "description": "The member left the waiting room or the call before the appointment finished.",
+        "properties": {
+          "eventId": {
+            "description": "Unique ID of the event, the same on every delivery attempt. Deduplicate on it.",
+            "type": "string"
+          },
+          "occurredAt": {
+            "description": "When the event happened (UTC), not when this attempt was sent.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "event": {
+            "const": "appointment.patient_left",
+            "default": "appointment.patient_left",
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AppointmentPatientLeftData"
+          }
+        },
+        "required": [
+          "eventId",
+          "occurredAt",
+          "event",
+          "data"
+        ],
+        "title": "AppointmentPatientLeftPayload",
+        "type": "object"
+      },
       "AppointmentPractitionerJoinedData": {
         "properties": {
           "appointmentId": {
@@ -9035,6 +8652,790 @@
           "userInput"
         ],
         "title": "UserMessageEvent"
+      },
+      "CreateEmbedSessionRequest": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "termsAccepted": {
+            "type": "boolean"
+          },
+          "intake": {
+            "$ref": "#/components/schemas/EmbedIntakeRequest"
+          },
+          "attribution": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EmbedAttributionRequest"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where the visit came from, as the host page passed it to the iframe: its UTM values and platform. Recorded with every chat of the session; values that don't fit are dropped, never refused."
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "termsAccepted",
+          "intake"
+        ],
+        "title": "CreateEmbedSessionRequest"
+      },
+      "EmbedAttributionRequest": {
+        "properties": {
+          "utmSource": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The host page's UTM value of the same name, copied onto the iframe URL. Up to 200 characters; a longer or non-printable value, or one containing `@`, is dropped."
+          },
+          "utmMedium": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The host page's UTM value of the same name, copied onto the iframe URL. Up to 200 characters; a longer or non-printable value, or one containing `@`, is dropped."
+          },
+          "utmCampaign": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The host page's UTM value of the same name, copied onto the iframe URL. Up to 200 characters; a longer or non-printable value, or one containing `@`, is dropped."
+          },
+          "utmTerm": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The host page's UTM value of the same name, copied onto the iframe URL. Up to 200 characters; a longer or non-printable value, or one containing `@`, is dropped."
+          },
+          "utmContent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The host page's UTM value of the same name, copied onto the iframe URL. Up to 200 characters; a longer or non-printable value, or one containing `@`, is dropped."
+          },
+          "platform": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EmbedPlatform"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where the host page runs: `web`, or the organization's `ios` or `android` app. Any other value is dropped."
+          }
+        },
+        "type": "object",
+        "title": "EmbedAttributionRequest"
+      },
+      "EmbedConfigResponse": {
+        "properties": {
+          "deploymentId": {
+            "type": "string"
+          },
+          "partnerId": {
+            "type": "string"
+          },
+          "configVersion": {
+            "type": "string"
+          },
+          "allowedOrigins": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "theme": {
+            "$ref": "#/components/schemas/EmbedTheme"
+          },
+          "content": {
+            "$ref": "#/components/schemas/EmbedCopy"
+          },
+          "intake": {
+            "$ref": "#/components/schemas/EmbedIntake"
+          },
+          "offramps": {
+            "items": {
+              "$ref": "#/components/schemas/EmbedOfframpConfig"
+            },
+            "type": "array"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EmbedRatingConfig"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hiddenArtifacts": {
+            "items": {
+              "$ref": "#/components/schemas/ArtifactType"
+            },
+            "type": "array"
+          },
+          "hideSoapNote": {
+            "type": "boolean"
+          },
+          "paused": {
+            "type": "boolean"
+          }
+        },
+        "type": "object",
+        "required": [
+          "deploymentId",
+          "partnerId",
+          "configVersion",
+          "allowedOrigins",
+          "theme",
+          "content",
+          "intake",
+          "offramps",
+          "rating",
+          "hiddenArtifacts",
+          "hideSoapNote",
+          "paused"
+        ],
+        "title": "EmbedConfigResponse"
+      },
+      "EmbedCopy": {
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "inputPlaceholder": {
+            "type": "string",
+            "default": "Ask anything about your health"
+          },
+          "fallbackContact": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "introMessage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "starterPrompts": {
+            "items": {
+              "$ref": "#/components/schemas/EmbedStarterPrompt"
+            },
+            "type": "array",
+            "maxItems": 6,
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "body"
+        ],
+        "title": "EmbedCopy"
+      },
+      "EmbedIntake": {
+        "properties": {
+          "minAge": {
+            "type": "integer",
+            "default": 18
+          },
+          "state": {
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/StateSelection"
+                  },
+                  {
+                    "$ref": "#/components/schemas/StateDisclaimer"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "mode",
+                  "mapping": {
+                    "disclaimer": "#/components/schemas/StateDisclaimer",
+                    "selection": "#/components/schemas/StateSelection"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "roles": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ineligibleMessage": {
+            "type": "string",
+            "default": "Sorry, this service isn't available to you yet."
+          }
+        },
+        "type": "object",
+        "title": "EmbedIntake"
+      },
+      "EmbedIntakeRequest": {
+        "properties": {
+          "age": {
+            "type": "integer",
+            "maximum": 120,
+            "minimum": 0
+          },
+          "sex": {
+            "$ref": "#/components/schemas/Sex"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 50
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "age",
+          "sex"
+        ],
+        "title": "EmbedIntakeRequest"
+      },
+      "EmbedOfframpConfig": {
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "showWhen": {
+            "$ref": "#/components/schemas/EmbedOfframpTrigger"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "label",
+          "showWhen"
+        ],
+        "title": "EmbedOfframpConfig"
+      },
+      "EmbedOfframpTrigger": {
+        "properties": {
+          "ctaWidgets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "default": []
+          },
+          "onConversationEnd": {
+            "type": "boolean",
+            "default": false
+          },
+          "afterAssistantReplies": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "EmbedOfframpTrigger",
+        "description": "When a client shows an off-ramp. Any condition that matches shows it; once shown it stays.\n\nEvaluated by the embed iframe from stream events; the server only serves the rule."
+      },
+      "EmbedPlatform": {
+        "type": "string",
+        "enum": [
+          "web",
+          "ios",
+          "android"
+        ],
+        "title": "EmbedPlatform",
+        "description": "Where the host page runs, as only the host page can tell: a native app's web view looks like a mobile\nbrowser."
+      },
+      "EmbedRateLimitedData": {
+        "properties": {
+          "retryAfter": {
+            "type": "integer",
+            "examples": [
+              60
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "retryAfter"
+        ],
+        "title": "EmbedRateLimitedData"
+      },
+      "EmbedRatingConfig": {
+        "properties": {
+          "scale": {
+            "type": "string"
+          },
+          "min": {
+            "type": "integer"
+          },
+          "max": {
+            "type": "integer"
+          },
+          "question": {
+            "type": "string"
+          },
+          "minLabel": {
+            "type": "string"
+          },
+          "maxLabel": {
+            "type": "string"
+          },
+          "messagePrompt": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scale",
+          "min",
+          "max",
+          "question",
+          "minLabel",
+          "maxLabel",
+          "messagePrompt"
+        ],
+        "title": "EmbedRatingConfig"
+      },
+      "EmbedSessionResponse": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "The embed session token. Opaque: send it as a Bearer token, don't parse it."
+          },
+          "expiresAt": {
+            "type": "integer",
+            "description": "When the token expires, in Unix seconds on the server's clock."
+          },
+          "refreshAfter": {
+            "type": "integer",
+            "description": "When to refresh the token, in Unix seconds on the server's clock."
+          },
+          "expiresInSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Seconds from this response until the token expires. Unlike `expiresAt`, it doesn't depend on the client's clock. A replayed response (same `Idempotency-Key`) repeats the original value."
+          },
+          "refreshInSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Seconds from this response until the client should refresh the token. Unlike `refreshAfter`, it doesn't depend on the client's clock. A replayed response (same `Idempotency-Key`) repeats the original value."
+          },
+          "configVersion": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "required": [
+          "token",
+          "expiresAt",
+          "refreshAfter",
+          "expiresInSeconds",
+          "refreshInSeconds",
+          "configVersion"
+        ],
+        "title": "EmbedSessionResponse"
+      },
+      "EmbedStarterPrompt": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "message"
+        ],
+        "title": "EmbedStarterPrompt",
+        "description": "A suggested first question on the landing. Picking it sends `message` as the visitor's first message."
+      },
+      "EmbedTheme": {
+        "properties": {
+          "primaryColor": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "secondaryColor": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "headlineFont": {
+            "type": "string"
+          },
+          "bodyFont": {
+            "type": "string"
+          },
+          "fontStylesheetUrl": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2083,
+                "minLength": 1,
+                "format": "uri"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "primaryColor",
+          "secondaryColor",
+          "headlineFont",
+          "bodyFont"
+        ],
+        "title": "EmbedTheme"
+      },
+      "ErrorResponseWithEmbedRateLimitedData": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "default": "error"
+          },
+          "message": {
+            "type": "string",
+            "default": ""
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EmbedRateLimitedData"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "ErrorResponseWithEmbedRateLimitedData"
+      },
+      "OfframpLinkResponse": {
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "label",
+          "url"
+        ],
+        "title": "OfframpLinkResponse"
+      },
+      "RatingResponse": {
+        "properties": {
+          "score": {
+            "type": "integer"
+          },
+          "scale": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "required": [
+          "score",
+          "scale"
+        ],
+        "title": "RatingResponse"
+      },
+      "StateDisclaimer": {
+        "properties": {
+          "states": {
+            "items": {
+              "$ref": "#/components/schemas/State"
+            },
+            "type": "array",
+            "minItems": 1
+          },
+          "mode": {
+            "type": "string",
+            "const": "disclaimer",
+            "default": "disclaimer"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "type": "object",
+        "required": [
+          "states",
+          "text"
+        ],
+        "title": "StateDisclaimer",
+        "description": "The terms step shows `text`, which names the states served. No state is collected or enforced."
+      },
+      "StateSelection": {
+        "properties": {
+          "states": {
+            "items": {
+              "$ref": "#/components/schemas/State"
+            },
+            "type": "array",
+            "minItems": 1
+          },
+          "mode": {
+            "type": "string",
+            "const": "selection",
+            "default": "selection"
+          },
+          "ineligibleMessage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "states",
+          "ineligibleMessage"
+        ],
+        "title": "StateSelection",
+        "description": "The visitor picks a state from `states`; the server rejects any other."
+      },
+      "SubmitRatingRequest": {
+        "properties": {
+          "score": {
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "score"
+        ],
+        "title": "SubmitRatingRequest"
+      },
+      "SuccessResponseForEmbedConfigResponse": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Success code",
+            "default": "success"
+          },
+          "message": {
+            "type": "string",
+            "description": "Success message",
+            "default": "Request successful"
+          },
+          "data": {
+            "$ref": "#/components/schemas/EmbedConfigResponse",
+            "description": "Response data"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "SuccessResponseForEmbedConfigResponse"
+      },
+      "SuccessResponseForEmbedSessionResponse": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Success code",
+            "default": "success"
+          },
+          "message": {
+            "type": "string",
+            "description": "Success message",
+            "default": "Request successful"
+          },
+          "data": {
+            "$ref": "#/components/schemas/EmbedSessionResponse",
+            "description": "Response data"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "SuccessResponseForEmbedSessionResponse"
+      },
+      "SuccessResponseForOfframpLinkResponse": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Success code",
+            "default": "success"
+          },
+          "message": {
+            "type": "string",
+            "description": "Success message",
+            "default": "Request successful"
+          },
+          "data": {
+            "$ref": "#/components/schemas/OfframpLinkResponse",
+            "description": "Response data"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "SuccessResponseForOfframpLinkResponse"
+      },
+      "SuccessResponseForRatingResponse": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Success code",
+            "default": "success"
+          },
+          "message": {
+            "type": "string",
+            "description": "Success message",
+            "default": "Request successful"
+          },
+          "data": {
+            "$ref": "#/components/schemas/RatingResponse",
+            "description": "Response data"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "SuccessResponseForRatingResponse"
+      },
+      "UpdateRatingMessageRequest": {
+        "properties": {
+          "message": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "UpdateRatingMessageRequest"
       }
     },
     "securitySchemes": {

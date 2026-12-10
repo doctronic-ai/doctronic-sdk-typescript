@@ -715,6 +715,13 @@ describe('webhooks', () => {
   it('generates the committed webhook events', () => {
     expect(describeWebhooks(pinned)).toEqual([
       { event: 'appointment.call_ended', component: 'AppointmentCallEndedPayload' },
+      { event: 'appointment.cancelled', component: 'AppointmentCancelledPayload' },
+      { event: 'appointment.no_show', component: 'AppointmentNoShowPayload' },
+      {
+        event: 'appointment.patient_checked_in',
+        component: 'AppointmentPatientCheckedInPayload',
+      },
+      { event: 'appointment.patient_left', component: 'AppointmentPatientLeftPayload' },
       {
         event: 'appointment.practitioner_joined',
         component: 'AppointmentPractitionerJoinedPayload',
