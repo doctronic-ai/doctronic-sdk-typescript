@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Webhooks
+
+- New typed events from the contract: `appointment.patient_checked_in`, `appointment.patient_left`,
+  `appointment.no_show`, and `appointment.cancelled`. Each has an event and a data type
+  (`AppointmentPatientCheckedInEvent`, `AppointmentNoShowData`, and so on), plus
+  `AppointmentNoShowReason` and `AppointmentCancelledBy` for the no-show reason and who cancelled.
+
 ## 0.2.0 (2026-11-03)
 
 A minor release. The stream event and webhook payload types are generated from the contract, and

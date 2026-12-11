@@ -44,6 +44,10 @@ export const streamEventFields = {
 /** Each webhook's payload, by event name: the contract's `webhooks`. */
 export interface WebhookPayloads {
   "appointment.call_ended": components["schemas"]["AppointmentCallEndedPayload"];
+  "appointment.cancelled": components["schemas"]["AppointmentCancelledPayload"];
+  "appointment.no_show": components["schemas"]["AppointmentNoShowPayload"];
+  "appointment.patient_checked_in": components["schemas"]["AppointmentPatientCheckedInPayload"];
+  "appointment.patient_left": components["schemas"]["AppointmentPatientLeftPayload"];
   "appointment.practitioner_joined": components["schemas"]["AppointmentPractitionerJoinedPayload"];
   "appointment.waiting_room_ready": components["schemas"]["AppointmentWaitingRoomReadyPayload"];
   "artifact.ready": components["schemas"]["ArtifactReadyPayload"];
@@ -52,6 +56,10 @@ export interface WebhookPayloads {
 /** The webhook event names the contract documents. */
 export const webhookEvents = [
   "appointment.call_ended",
+  "appointment.cancelled",
+  "appointment.no_show",
+  "appointment.patient_checked_in",
+  "appointment.patient_left",
   "appointment.practitioner_joined",
   "appointment.waiting_room_ready",
   "artifact.ready",

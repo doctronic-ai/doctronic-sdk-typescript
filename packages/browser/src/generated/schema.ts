@@ -319,143 +319,6 @@ export interface components {
             /** @description Embed sessions only: the index, in `content.starterPrompts` of `GET /embed/config/`, of the starter prompt the visitor picked to start this chat. Omit it when the visitor typed their own question. */
             starterPromptIndex?: number | null;
         };
-        /** CreateEmbedSessionRequest */
-        CreateEmbedSessionRequest: {
-            key: string;
-            termsAccepted: boolean;
-            intake: components["schemas"]["EmbedIntakeRequest"];
-            /** @description Where the visit came from, as the host page passed it to the iframe: its UTM values and platform. Recorded with every chat of the session; values that don't fit are dropped, never refused. */
-            attribution?: components["schemas"]["EmbedAttributionRequest"] | null;
-        };
-        /** EmbedAttributionRequest */
-        EmbedAttributionRequest: {
-            /** @description The host page's UTM value of the same name, copied onto the iframe URL. Up to 200 characters; a longer or non-printable value, or one containing `@`, is dropped. */
-            utmSource?: string | null;
-            /** @description The host page's UTM value of the same name, copied onto the iframe URL. Up to 200 characters; a longer or non-printable value, or one containing `@`, is dropped. */
-            utmMedium?: string | null;
-            /** @description The host page's UTM value of the same name, copied onto the iframe URL. Up to 200 characters; a longer or non-printable value, or one containing `@`, is dropped. */
-            utmCampaign?: string | null;
-            /** @description The host page's UTM value of the same name, copied onto the iframe URL. Up to 200 characters; a longer or non-printable value, or one containing `@`, is dropped. */
-            utmTerm?: string | null;
-            /** @description The host page's UTM value of the same name, copied onto the iframe URL. Up to 200 characters; a longer or non-printable value, or one containing `@`, is dropped. */
-            utmContent?: string | null;
-            /** @description Where the host page runs: `web`, or the organization's `ios` or `android` app. Any other value is dropped. */
-            platform?: components["schemas"]["EmbedPlatform"] | null;
-        };
-        /** EmbedConfigResponse */
-        EmbedConfigResponse: {
-            deploymentId: string;
-            partnerId: string;
-            configVersion: string;
-            allowedOrigins: string[];
-            theme: components["schemas"]["EmbedTheme"];
-            content: components["schemas"]["EmbedCopy"];
-            intake: components["schemas"]["EmbedIntake"];
-            offramps: components["schemas"]["EmbedOfframpConfig"][];
-            rating: components["schemas"]["EmbedRatingConfig"] | null;
-            hiddenArtifacts: components["schemas"]["ArtifactType"][];
-            hideSoapNote: boolean;
-            paused: boolean;
-        };
-        /** EmbedCopy */
-        EmbedCopy: {
-            title: string;
-            body: string;
-            /** @default Ask anything about your health */
-            inputPlaceholder?: string;
-            fallbackContact?: string | null;
-            subtitle?: string | null;
-            introMessage?: string | null;
-            /** @default [] */
-            starterPrompts?: components["schemas"]["EmbedStarterPrompt"][];
-        };
-        /** EmbedIntake */
-        EmbedIntake: {
-            /** @default 18 */
-            minAge?: number;
-            state?: (components["schemas"]["StateSelection"] | components["schemas"]["StateDisclaimer"]) | null;
-            roles?: string[] | null;
-            /** @default Sorry, this service isn't available to you yet. */
-            ineligibleMessage?: string;
-        };
-        /** EmbedIntakeRequest */
-        EmbedIntakeRequest: {
-            age: number;
-            sex: components["schemas"]["Sex"];
-            state?: string | null;
-            role?: string | null;
-        };
-        /** EmbedOfframpConfig */
-        EmbedOfframpConfig: {
-            kind: string;
-            label: string;
-            showWhen: components["schemas"]["EmbedOfframpTrigger"];
-        };
-        /**
-         * EmbedOfframpTrigger
-         * @description When a client shows an off-ramp. Any condition that matches shows it; once shown it stays.
-         *
-         *     Evaluated by the embed iframe from stream events; the server only serves the rule.
-         */
-        EmbedOfframpTrigger: {
-            /** @default [] */
-            ctaWidgets?: string[];
-            /** @default false */
-            onConversationEnd?: boolean;
-            afterAssistantReplies?: number | null;
-        };
-        /**
-         * EmbedPlatform
-         * @description Where the host page runs, as only the host page can tell: a native app's web view looks like a mobile
-         *     browser.
-         * @enum {string}
-         */
-        EmbedPlatform: "web" | "ios" | "android";
-        /** EmbedRateLimitedData */
-        EmbedRateLimitedData: {
-            /** @example 60 */
-            retryAfter: number;
-        };
-        /** EmbedRatingConfig */
-        EmbedRatingConfig: {
-            scale: string;
-            min: number;
-            max: number;
-            question: string;
-            minLabel: string;
-            maxLabel: string;
-            messagePrompt: string;
-        };
-        /** EmbedSessionResponse */
-        EmbedSessionResponse: {
-            /** @description The embed session token. Opaque: send it as a Bearer token, don't parse it. */
-            token: string;
-            /** @description When the token expires, in Unix seconds on the server's clock. */
-            expiresAt: number;
-            /** @description When to refresh the token, in Unix seconds on the server's clock. */
-            refreshAfter: number;
-            /** @description Seconds from this response until the token expires. Unlike `expiresAt`, it doesn't depend on the client's clock. A replayed response (same `Idempotency-Key`) repeats the original value. */
-            expiresInSeconds: number;
-            /** @description Seconds from this response until the client should refresh the token. Unlike `refreshAfter`, it doesn't depend on the client's clock. A replayed response (same `Idempotency-Key`) repeats the original value. */
-            refreshInSeconds: number;
-            configVersion: string;
-        };
-        /**
-         * EmbedStarterPrompt
-         * @description A suggested first question on the landing. Picking it sends `message` as the visitor's first message.
-         */
-        EmbedStarterPrompt: {
-            label: string;
-            message: string;
-        };
-        /** EmbedTheme */
-        EmbedTheme: {
-            primaryColor: string;
-            secondaryColor: string;
-            headlineFont: string;
-            bodyFont: string;
-            fontStylesheetUrl?: string | null;
-        };
         /**
          * ErrorResponse
          * @description Standard error response model
@@ -466,14 +329,6 @@ export interface components {
             /** @default Request failed */
             message?: string;
             data?: unknown;
-        };
-        /** ErrorResponseWithEmbedRateLimitedData */
-        ErrorResponseWithEmbedRateLimitedData: {
-            /** @default error */
-            code?: string;
-            /** @default  */
-            message?: string;
-            data?: components["schemas"]["EmbedRateLimitedData"] | null;
         };
         /** ErrorResponseWithInsufficientScopeData */
         ErrorResponseWithInsufficientScopeData: {
@@ -499,12 +354,6 @@ export interface components {
             messageId: string;
             createdAt?: string | null;
         };
-        /** OfframpLinkResponse */
-        OfframpLinkResponse: {
-            kind: string;
-            label: string;
-            url: string;
-        };
         /** Page[MessageResponse] */
         Page_MessageResponse_: {
             items: components["schemas"]["MessageResponse"][];
@@ -514,11 +363,6 @@ export interface components {
             pages: number;
             hasNext: boolean;
             hasPrev: boolean;
-        };
-        /** RatingResponse */
-        RatingResponse: {
-            score: number;
-            scale: string;
         };
         /**
          * Scope
@@ -535,42 +379,11 @@ export interface components {
          * @enum {string}
          */
         State: "AK" | "AL" | "AR" | "AZ" | "CA" | "CO" | "CT" | "DC" | "DE" | "FL" | "GA" | "HI" | "IA" | "ID" | "IL" | "IN" | "KS" | "KY" | "LA" | "MA" | "MD" | "ME" | "MI" | "MN" | "MO" | "MS" | "MT" | "NC" | "ND" | "NE" | "NH" | "NJ" | "NM" | "NV" | "NY" | "OH" | "OK" | "OR" | "PA" | "RI" | "SC" | "SD" | "TN" | "TX" | "UT" | "VA" | "VT" | "WA" | "WI" | "WV" | "WY";
-        /**
-         * StateDisclaimer
-         * @description The terms step shows `text`, which names the states served. No state is collected or enforced.
-         */
-        StateDisclaimer: {
-            states: components["schemas"]["State"][];
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            mode: "disclaimer";
-            text: string;
-        };
-        /**
-         * StateSelection
-         * @description The visitor picks a state from `states`; the server rejects any other.
-         */
-        StateSelection: {
-            states: components["schemas"]["State"][];
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            mode: "selection";
-            ineligibleMessage: string;
-            question?: string | null;
-        };
         /** StreamChatRequest */
         StreamChatRequest: {
             userEvent: components["schemas"]["UserMessageEvent"];
             /** @default UTC */
             timezone?: string;
-        };
-        /** SubmitRatingRequest */
-        SubmitRatingRequest: {
-            score: number;
         };
         /** SuccessResponseForChatResponse */
         SuccessResponseForChatResponse: {
@@ -587,51 +400,6 @@ export interface components {
             /** @description Response data */
             data: components["schemas"]["ChatResponse"];
         };
-        /** SuccessResponseForEmbedConfigResponse */
-        SuccessResponseForEmbedConfigResponse: {
-            /**
-             * @description Success code
-             * @default success
-             */
-            code?: string;
-            /**
-             * @description Success message
-             * @default Request successful
-             */
-            message?: string;
-            /** @description Response data */
-            data: components["schemas"]["EmbedConfigResponse"];
-        };
-        /** SuccessResponseForEmbedSessionResponse */
-        SuccessResponseForEmbedSessionResponse: {
-            /**
-             * @description Success code
-             * @default success
-             */
-            code?: string;
-            /**
-             * @description Success message
-             * @default Request successful
-             */
-            message?: string;
-            /** @description Response data */
-            data: components["schemas"]["EmbedSessionResponse"];
-        };
-        /** SuccessResponseForOfframpLinkResponse */
-        SuccessResponseForOfframpLinkResponse: {
-            /**
-             * @description Success code
-             * @default success
-             */
-            code?: string;
-            /**
-             * @description Success message
-             * @default Request successful
-             */
-            message?: string;
-            /** @description Response data */
-            data: components["schemas"]["OfframpLinkResponse"];
-        };
         /** SuccessResponseForPage[MessageResponse] */
         SuccessResponseForPage_MessageResponse_: {
             /**
@@ -646,25 +414,6 @@ export interface components {
             message?: string;
             /** @description Response data */
             data: components["schemas"]["Page_MessageResponse_"];
-        };
-        /** SuccessResponseForRatingResponse */
-        SuccessResponseForRatingResponse: {
-            /**
-             * @description Success code
-             * @default success
-             */
-            code?: string;
-            /**
-             * @description Success message
-             * @default Request successful
-             */
-            message?: string;
-            /** @description Response data */
-            data: components["schemas"]["RatingResponse"];
-        };
-        /** UpdateRatingMessageRequest */
-        UpdateRatingMessageRequest: {
-            message: string | null;
         };
         /** ValidationError */
         ValidationError: {
@@ -896,6 +645,257 @@ export interface components {
             type?: "user_message";
             userInput: string;
             messagePromptContext?: string | null;
+        };
+        /** CreateEmbedSessionRequest */
+        CreateEmbedSessionRequest: {
+            key: string;
+            termsAccepted: boolean;
+            intake: components["schemas"]["EmbedIntakeRequest"];
+            /** @description Where the visit came from, as the host page passed it to the iframe: its UTM values and platform. Recorded with every chat of the session; values that don't fit are dropped, never refused. */
+            attribution?: components["schemas"]["EmbedAttributionRequest"] | null;
+        };
+        /** EmbedAttributionRequest */
+        EmbedAttributionRequest: {
+            /** @description The host page's UTM value of the same name, copied onto the iframe URL. Up to 200 characters; a longer or non-printable value, or one containing `@`, is dropped. */
+            utmSource?: string | null;
+            /** @description The host page's UTM value of the same name, copied onto the iframe URL. Up to 200 characters; a longer or non-printable value, or one containing `@`, is dropped. */
+            utmMedium?: string | null;
+            /** @description The host page's UTM value of the same name, copied onto the iframe URL. Up to 200 characters; a longer or non-printable value, or one containing `@`, is dropped. */
+            utmCampaign?: string | null;
+            /** @description The host page's UTM value of the same name, copied onto the iframe URL. Up to 200 characters; a longer or non-printable value, or one containing `@`, is dropped. */
+            utmTerm?: string | null;
+            /** @description The host page's UTM value of the same name, copied onto the iframe URL. Up to 200 characters; a longer or non-printable value, or one containing `@`, is dropped. */
+            utmContent?: string | null;
+            /** @description Where the host page runs: `web`, or the organization's `ios` or `android` app. Any other value is dropped. */
+            platform?: components["schemas"]["EmbedPlatform"] | null;
+        };
+        /** EmbedConfigResponse */
+        EmbedConfigResponse: {
+            deploymentId: string;
+            partnerId: string;
+            configVersion: string;
+            allowedOrigins: string[];
+            theme: components["schemas"]["EmbedTheme"];
+            content: components["schemas"]["EmbedCopy"];
+            intake: components["schemas"]["EmbedIntake"];
+            offramps: components["schemas"]["EmbedOfframpConfig"][];
+            rating: components["schemas"]["EmbedRatingConfig"] | null;
+            hiddenArtifacts: components["schemas"]["ArtifactType"][];
+            hideSoapNote: boolean;
+            paused: boolean;
+        };
+        /** EmbedCopy */
+        EmbedCopy: {
+            title: string;
+            body: string;
+            /** @default Ask anything about your health */
+            inputPlaceholder?: string;
+            fallbackContact?: string | null;
+            subtitle?: string | null;
+            introMessage?: string | null;
+            /** @default [] */
+            starterPrompts?: components["schemas"]["EmbedStarterPrompt"][];
+        };
+        /** EmbedIntake */
+        EmbedIntake: {
+            /** @default 18 */
+            minAge?: number;
+            state?: (components["schemas"]["StateSelection"] | components["schemas"]["StateDisclaimer"]) | null;
+            roles?: string[] | null;
+            /** @default Sorry, this service isn't available to you yet. */
+            ineligibleMessage?: string;
+        };
+        /** EmbedIntakeRequest */
+        EmbedIntakeRequest: {
+            age: number;
+            sex: components["schemas"]["Sex"];
+            state?: string | null;
+            role?: string | null;
+        };
+        /** EmbedOfframpConfig */
+        EmbedOfframpConfig: {
+            kind: string;
+            label: string;
+            showWhen: components["schemas"]["EmbedOfframpTrigger"];
+        };
+        /**
+         * EmbedOfframpTrigger
+         * @description When a client shows an off-ramp. Any condition that matches shows it; once shown it stays.
+         *
+         *     Evaluated by the embed iframe from stream events; the server only serves the rule.
+         */
+        EmbedOfframpTrigger: {
+            /** @default [] */
+            ctaWidgets?: string[];
+            /** @default false */
+            onConversationEnd?: boolean;
+            afterAssistantReplies?: number | null;
+        };
+        /**
+         * EmbedPlatform
+         * @description Where the host page runs, as only the host page can tell: a native app's web view looks like a mobile
+         *     browser.
+         * @enum {string}
+         */
+        EmbedPlatform: "web" | "ios" | "android";
+        /** EmbedRateLimitedData */
+        EmbedRateLimitedData: {
+            /** @example 60 */
+            retryAfter: number;
+        };
+        /** EmbedRatingConfig */
+        EmbedRatingConfig: {
+            scale: string;
+            min: number;
+            max: number;
+            question: string;
+            minLabel: string;
+            maxLabel: string;
+            messagePrompt: string;
+        };
+        /** EmbedSessionResponse */
+        EmbedSessionResponse: {
+            /** @description The embed session token. Opaque: send it as a Bearer token, don't parse it. */
+            token: string;
+            /** @description When the token expires, in Unix seconds on the server's clock. */
+            expiresAt: number;
+            /** @description When to refresh the token, in Unix seconds on the server's clock. */
+            refreshAfter: number;
+            /** @description Seconds from this response until the token expires. Unlike `expiresAt`, it doesn't depend on the client's clock. A replayed response (same `Idempotency-Key`) repeats the original value. */
+            expiresInSeconds: number;
+            /** @description Seconds from this response until the client should refresh the token. Unlike `refreshAfter`, it doesn't depend on the client's clock. A replayed response (same `Idempotency-Key`) repeats the original value. */
+            refreshInSeconds: number;
+            configVersion: string;
+        };
+        /**
+         * EmbedStarterPrompt
+         * @description A suggested first question on the landing. Picking it sends `message` as the visitor's first message.
+         */
+        EmbedStarterPrompt: {
+            label: string;
+            message: string;
+        };
+        /** EmbedTheme */
+        EmbedTheme: {
+            primaryColor: string;
+            secondaryColor: string;
+            headlineFont: string;
+            bodyFont: string;
+            fontStylesheetUrl?: string | null;
+        };
+        /** ErrorResponseWithEmbedRateLimitedData */
+        ErrorResponseWithEmbedRateLimitedData: {
+            /** @default error */
+            code?: string;
+            /** @default  */
+            message?: string;
+            data?: components["schemas"]["EmbedRateLimitedData"] | null;
+        };
+        /** OfframpLinkResponse */
+        OfframpLinkResponse: {
+            kind: string;
+            label: string;
+            url: string;
+        };
+        /** RatingResponse */
+        RatingResponse: {
+            score: number;
+            scale: string;
+        };
+        /**
+         * StateDisclaimer
+         * @description The terms step shows `text`, which names the states served. No state is collected or enforced.
+         */
+        StateDisclaimer: {
+            states: components["schemas"]["State"][];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            mode: "disclaimer";
+            text: string;
+        };
+        /**
+         * StateSelection
+         * @description The visitor picks a state from `states`; the server rejects any other.
+         */
+        StateSelection: {
+            states: components["schemas"]["State"][];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            mode: "selection";
+            ineligibleMessage: string;
+            question?: string | null;
+        };
+        /** SubmitRatingRequest */
+        SubmitRatingRequest: {
+            score: number;
+        };
+        /** SuccessResponseForEmbedConfigResponse */
+        SuccessResponseForEmbedConfigResponse: {
+            /**
+             * @description Success code
+             * @default success
+             */
+            code?: string;
+            /**
+             * @description Success message
+             * @default Request successful
+             */
+            message?: string;
+            /** @description Response data */
+            data: components["schemas"]["EmbedConfigResponse"];
+        };
+        /** SuccessResponseForEmbedSessionResponse */
+        SuccessResponseForEmbedSessionResponse: {
+            /**
+             * @description Success code
+             * @default success
+             */
+            code?: string;
+            /**
+             * @description Success message
+             * @default Request successful
+             */
+            message?: string;
+            /** @description Response data */
+            data: components["schemas"]["EmbedSessionResponse"];
+        };
+        /** SuccessResponseForOfframpLinkResponse */
+        SuccessResponseForOfframpLinkResponse: {
+            /**
+             * @description Success code
+             * @default success
+             */
+            code?: string;
+            /**
+             * @description Success message
+             * @default Request successful
+             */
+            message?: string;
+            /** @description Response data */
+            data: components["schemas"]["OfframpLinkResponse"];
+        };
+        /** SuccessResponseForRatingResponse */
+        SuccessResponseForRatingResponse: {
+            /**
+             * @description Success code
+             * @default success
+             */
+            code?: string;
+            /**
+             * @description Success message
+             * @default Request successful
+             */
+            message?: string;
+            /** @description Response data */
+            data: components["schemas"]["RatingResponse"];
+        };
+        /** UpdateRatingMessageRequest */
+        UpdateRatingMessageRequest: {
+            message: string | null;
         };
     };
     responses: never;

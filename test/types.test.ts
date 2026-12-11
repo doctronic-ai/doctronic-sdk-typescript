@@ -8,6 +8,16 @@ import {
   isKnownWebhookEvent,
   type AppointmentCallEndedData,
   type AppointmentCallEndedEvent,
+  type AppointmentCancelledBy,
+  type AppointmentCancelledData,
+  type AppointmentCancelledEvent,
+  type AppointmentNoShowData,
+  type AppointmentNoShowEvent,
+  type AppointmentNoShowReason,
+  type AppointmentPatientCheckedInData,
+  type AppointmentPatientCheckedInEvent,
+  type AppointmentPatientLeftData,
+  type AppointmentPatientLeftEvent,
   type AppointmentPractitionerJoinedData,
   type AppointmentPractitionerJoinedEvent,
   type AppointmentWaitingRoomReadyData,
@@ -139,6 +149,38 @@ describe('types', () => {
     expectTypeOf<ArtifactReadyEvent>().toEqualTypeOf<
       WebhookEnvelope<'artifact.ready', ArtifactReadyData>
     >();
+    expectTypeOf<AppointmentPatientCheckedInEvent>().toEqualTypeOf<
+      WebhookEnvelope<'appointment.patient_checked_in', AppointmentPatientCheckedInData>
+    >();
+    expectTypeOf<AppointmentPatientLeftEvent>().toEqualTypeOf<
+      WebhookEnvelope<'appointment.patient_left', AppointmentPatientLeftData>
+    >();
+    expectTypeOf<AppointmentNoShowEvent>().toEqualTypeOf<
+      WebhookEnvelope<'appointment.no_show', AppointmentNoShowData>
+    >();
+    expectTypeOf<AppointmentCancelledEvent>().toEqualTypeOf<
+      WebhookEnvelope<'appointment.cancelled', AppointmentCancelledData>
+    >();
+    expectTypeOf<AppointmentPatientCheckedInData>().toEqualTypeOf<{
+      appointmentId: string;
+      userId: string;
+    }>();
+    expectTypeOf<AppointmentPatientLeftData>().toEqualTypeOf<{
+      appointmentId: string;
+      userId: string;
+    }>();
+    expectTypeOf<AppointmentNoShowData>().toEqualTypeOf<{
+      appointmentId: string;
+      userId: string;
+      reason: AppointmentNoShowReason;
+    }>();
+    expectTypeOf<AppointmentNoShowReason>().toEqualTypeOf<'timeout' | 'clinic'>();
+    expectTypeOf<AppointmentCancelledData>().toEqualTypeOf<{
+      appointmentId: string;
+      userId: string;
+      cancelledBy: AppointmentCancelledBy;
+    }>();
+    expectTypeOf<AppointmentCancelledBy>().toEqualTypeOf<'partner' | 'clinic' | 'system'>();
     expectTypeOf<AppointmentWaitingRoomReadyData>().toEqualTypeOf<{
       appointmentId: string;
       userId: string;
@@ -158,6 +200,10 @@ describe('types', () => {
       | 'appointment.waiting_room_ready'
       | 'appointment.practitioner_joined'
       | 'appointment.call_ended'
+      | 'appointment.patient_checked_in'
+      | 'appointment.patient_left'
+      | 'appointment.no_show'
+      | 'appointment.cancelled'
       | 'artifact.ready'
     >();
   });

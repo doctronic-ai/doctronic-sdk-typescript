@@ -528,6 +528,94 @@ export interface webhooks {
         patch?: never;
         trace?: never;
     };
+    "appointment.cancelled": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * appointment.cancelled
+         * @description The appointment was cancelled. It is final: no result will become available.
+         *
+         *     Sent as a signed `POST` to your webhook URL when your organization is subscribed to this event. Every attempt carries the same `eventId`, and events can arrive out of order.
+         */
+        post: operations["webhook_appointment_cancelled"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "appointment.no_show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * appointment.no_show
+         * @description The appointment was marked a no-show. It is final: no result will become available.
+         *
+         *     Sent as a signed `POST` to your webhook URL when your organization is subscribed to this event. Every attempt carries the same `eventId`, and events can arrive out of order.
+         */
+        post: operations["webhook_appointment_no_show"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "appointment.patient_checked_in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * appointment.patient_checked_in
+         * @description The member entered the appointment's waiting room (at `occurredAt`). Sent again if they leave and come back.
+         *
+         *     Sent as a signed `POST` to your webhook URL when your organization is subscribed to this event. Every attempt carries the same `eventId`, and events can arrive out of order.
+         */
+        post: operations["webhook_appointment_patient_checked_in"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "appointment.patient_left": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * appointment.patient_left
+         * @description The member left the waiting room or the call before the appointment finished.
+         *
+         *     Sent as a signed `POST` to your webhook URL when your organization is subscribed to this event. Every attempt carries the same `eventId`, and events can arrive out of order.
+         */
+        post: operations["webhook_appointment_patient_left"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "appointment.practitioner_joined": {
         parameters: {
             query?: never;
@@ -1509,6 +1597,118 @@ export interface components {
              */
             event: "appointment.call_ended";
             data: components["schemas"]["AppointmentCallEndedData"];
+        };
+        /**
+         * AppointmentCancelledBy
+         * @description Who ended an appointment before it happened; part of the wire contract.
+         * @enum {string}
+         */
+        AppointmentCancelledBy: "partner" | "clinic" | "system";
+        /** AppointmentCancelledData */
+        AppointmentCancelledData: {
+            appointmentId: string;
+            userId: string;
+            /** @description `partner`: your cancel request. `clinic`: clinic staff. `system`: Doctronic closed an appointment that was never started. */
+            cancelledBy: components["schemas"]["AppointmentCancelledBy"];
+        };
+        /**
+         * AppointmentCancelledPayload
+         * @description The appointment was cancelled. It is final: no result will become available.
+         */
+        AppointmentCancelledPayload: {
+            /** @description Unique ID of the event, the same on every delivery attempt. Deduplicate on it. */
+            eventId: string;
+            /**
+             * Format: date-time
+             * @description When the event happened (UTC), not when this attempt was sent.
+             */
+            occurredAt: string;
+            /**
+             * @default appointment.cancelled
+             * @constant
+             */
+            event: "appointment.cancelled";
+            data: components["schemas"]["AppointmentCancelledData"];
+        };
+        /** AppointmentNoShowData */
+        AppointmentNoShowData: {
+            appointmentId: string;
+            userId: string;
+            /** @description `timeout`: the member never reached a practitioner in time. `clinic`: clinic staff marked the no-show. */
+            reason: components["schemas"]["AppointmentNoShowReason"];
+        };
+        /**
+         * AppointmentNoShowPayload
+         * @description The appointment was marked a no-show. It is final: no result will become available.
+         */
+        AppointmentNoShowPayload: {
+            /** @description Unique ID of the event, the same on every delivery attempt. Deduplicate on it. */
+            eventId: string;
+            /**
+             * Format: date-time
+             * @description When the event happened (UTC), not when this attempt was sent.
+             */
+            occurredAt: string;
+            /**
+             * @default appointment.no_show
+             * @constant
+             */
+            event: "appointment.no_show";
+            data: components["schemas"]["AppointmentNoShowData"];
+        };
+        /**
+         * AppointmentNoShowReason
+         * @description Why an appointment was marked a no-show; part of the wire contract.
+         * @enum {string}
+         */
+        AppointmentNoShowReason: "timeout" | "clinic";
+        /** AppointmentPatientCheckedInData */
+        AppointmentPatientCheckedInData: {
+            appointmentId: string;
+            userId: string;
+        };
+        /**
+         * AppointmentPatientCheckedInPayload
+         * @description The member entered the appointment's waiting room (at `occurredAt`). Sent again if they leave and come back.
+         */
+        AppointmentPatientCheckedInPayload: {
+            /** @description Unique ID of the event, the same on every delivery attempt. Deduplicate on it. */
+            eventId: string;
+            /**
+             * Format: date-time
+             * @description When the event happened (UTC), not when this attempt was sent.
+             */
+            occurredAt: string;
+            /**
+             * @default appointment.patient_checked_in
+             * @constant
+             */
+            event: "appointment.patient_checked_in";
+            data: components["schemas"]["AppointmentPatientCheckedInData"];
+        };
+        /** AppointmentPatientLeftData */
+        AppointmentPatientLeftData: {
+            appointmentId: string;
+            userId: string;
+        };
+        /**
+         * AppointmentPatientLeftPayload
+         * @description The member left the waiting room or the call before the appointment finished.
+         */
+        AppointmentPatientLeftPayload: {
+            /** @description Unique ID of the event, the same on every delivery attempt. Deduplicate on it. */
+            eventId: string;
+            /**
+             * Format: date-time
+             * @description When the event happened (UTC), not when this attempt was sent.
+             */
+            occurredAt: string;
+            /**
+             * @default appointment.patient_left
+             * @constant
+             */
+            event: "appointment.patient_left";
+            data: components["schemas"]["AppointmentPatientLeftData"];
         };
         /** AppointmentPractitionerJoinedData */
         AppointmentPractitionerJoinedData: {
@@ -3946,6 +4146,190 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["AppointmentCallEndedPayload"];
+            };
+        };
+        responses: {
+            /** @description Retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Acknowledges the delivery. */
+            "2XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description A permanent failure: the delivery isn't retried, except after a `429`. */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Any other status, a network failure or a timeout is retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    webhook_appointment_cancelled: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Lowercase hexadecimal HMAC-SHA256 of the exact request body bytes, keyed with your webhook secret. Verify it against the raw body before parsing it, with a constant-time comparison. */
+                "X-Doctronic-Signature": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppointmentCancelledPayload"];
+            };
+        };
+        responses: {
+            /** @description Retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Acknowledges the delivery. */
+            "2XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description A permanent failure: the delivery isn't retried, except after a `429`. */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Any other status, a network failure or a timeout is retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    webhook_appointment_no_show: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Lowercase hexadecimal HMAC-SHA256 of the exact request body bytes, keyed with your webhook secret. Verify it against the raw body before parsing it, with a constant-time comparison. */
+                "X-Doctronic-Signature": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppointmentNoShowPayload"];
+            };
+        };
+        responses: {
+            /** @description Retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Acknowledges the delivery. */
+            "2XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description A permanent failure: the delivery isn't retried, except after a `429`. */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Any other status, a network failure or a timeout is retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    webhook_appointment_patient_checked_in: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Lowercase hexadecimal HMAC-SHA256 of the exact request body bytes, keyed with your webhook secret. Verify it against the raw body before parsing it, with a constant-time comparison. */
+                "X-Doctronic-Signature": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppointmentPatientCheckedInPayload"];
+            };
+        };
+        responses: {
+            /** @description Retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Acknowledges the delivery. */
+            "2XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description A permanent failure: the delivery isn't retried, except after a `429`. */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Any other status, a network failure or a timeout is retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended. */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    webhook_appointment_patient_left: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Lowercase hexadecimal HMAC-SHA256 of the exact request body bytes, keyed with your webhook secret. Verify it against the raw body before parsing it, with a constant-time comparison. */
+                "X-Doctronic-Signature": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppointmentPatientLeftPayload"];
             };
         };
         responses: {

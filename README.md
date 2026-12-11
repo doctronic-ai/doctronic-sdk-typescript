@@ -354,8 +354,9 @@ app.post('/webhooks/doctronic', express.raw({ type: 'application/json' }), (req,
 ```
 
 Typed events: `appointment.waiting_room_ready`, `appointment.practitioner_joined`,
-`appointment.call_ended`, and `artifact.ready`, with payload types generated from the contract's
-`webhooks`. Any other name arrives with `data: unknown`.
+`appointment.call_ended`, `appointment.patient_checked_in`, `appointment.patient_left`,
+`appointment.no_show`, `appointment.cancelled`, and `artifact.ready`, with payload types generated
+from the contract's `webhooks`. Any other name arrives with `data: unknown`.
 
 ## Versioning
 
